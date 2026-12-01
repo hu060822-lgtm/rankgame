@@ -736,10 +736,14 @@ function engSchedule(){
 function engStop(){ clearTimeout(ENG.timer); ENG.tkey=''; ENG.G=null; ENG.H=null; }
 
 /* ============ 線上連線（claude.ai room）============ */
+/* 在小凪遊戲廳（Discord Activity）裡，網頁掛在 /.proxy/xy/ 底下；dc=頻道、name=Discord 名字 */
+const BASE = location.pathname.startsWith('/.proxy/') ? location.pathname.split('/').slice(0,3).join('/') : '';
+const DCQ = new URLSearchParams(location.search);
+const DC = DCQ.get('dc') ? { key: DCQ.get('dc').replace(/[^0-9a-zA-Z]/g,''), name: (DCQ.get('name')||'').trim() } : null;
 const NET = { kind:'claude', room:undefined, status:'checking', r:null, code:'', isHost:false, hostPeer:null, seenHost:false, hostGone:false, lob:null, peers:[], rxSeen:{}, joinT:0, slow:false };
 /* 自架伺服器的連線（Render 版）：提供跟 claude.ai room 一樣的介面 */
 function wsRoomProvider(){
-  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';
+  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+BASE+'/ws';
   return { join: name => new Promise((resolve,reject)=>{
     const R={ peers:new Map(), me:null, tok:null, ls:[], cs:[], mine:{}, ws:null, ok:false, closed:false, first:true, tries:0 };
     try{ const saved=JSON.parse(sessionStorage.getItem('xyp.ws.'+name)||'null'); if(saved){ R.me=saved.peer; R.tok=saved.tok; } }catch(e){}
@@ -781,9 +785,14 @@ function wsRoomProvider(){
 setTimeout(async ()=>{
   try{ NET.room = (window.claude && typeof window.claude.use==='function') ? await window.claude.use('room') : null; }catch(e){ NET.room=null; }
   if(!NET.room && /^https?:$/.test(location.protocol)){
-    try{ const r=await fetch('/healthz',{cache:'no-store'}); if(r.ok && (await r.text()).trim()==='xinyoulingpai'){ NET.room=wsRoomProvider(); NET.kind='ws'; } }catch(e){}
+    try{ const r=await fetch(BASE+'/healthz',{cache:'no-store'}); if(r.ok && (await r.text()).trim()==='xinyoulingpai'){ NET.room=wsRoomProvider(); NET.kind='ws'; } }catch(e){}
   }
   NET.status = NET.room ? 'ok' : 'off'; render();
+  // 小凪遊戲廳：用 Discord 名字自動進這個頻道的房間；房裡還沒有房主就自己當房主
+  if(DC && NET.room && DC.key){
+    if(DC.name) ME.n = [...DC.name].slice(0,8).join('');
+    goOnline('auto', ('DC'+DC.key.slice(-6)).toUpperCase());
+  }
 },0);
 /* 倒數計時 */
 setInterval(()=>{
@@ -816,6 +825,7 @@ async function goOnline(host, code){
   UI.err=''; UI.busy=true; render(); ac();
   try{
     const r = await NET.room.join(roomName(code));
+    if(host==='auto') host = !r.peers().some(p=>!p.sameTab && p.presence && p.presence.h===1);
     Object.assign(NET,{ r, code, isHost:host, hostPeer:null, seenHost:false, hostGone:false, lob:null, peers:r.peers(), rxSeen:{}, slow:false });
     const base={ n:ME.n.trim().slice(0,8), a:ME.a, my:myCustomsForPresence(), myab:myABForPresence() };
     if(host){ base.h=1; base.lob={...SET}; base.g=null; }
@@ -834,6 +844,11 @@ function leaveRoom(){
 }
 function onPeers(ch){
   NET.peers = ch.peers;
+  // 小凪遊戲廳：兩個人同時進來都當了房主 → 還沒開局的話，peer 編號比較大的那位退回一般玩家
+  if(DC && NET.isHost && !ENG.G && NET.r){
+    const mine=myPeer(), other=NET.peers.find(p=>!p.sameTab && p.presence && p.presence.h===1 && mine && p.peer<mine);
+    if(other){ NET.isHost=false; NET.r.presence({h:null,lob:null,g:null}).catch(()=>{}); }
+  }
   // 表情反應
   for(const p of [...ch.joined, ...ch.updated]){
     const rx=p.presence && p.presence.rx;
