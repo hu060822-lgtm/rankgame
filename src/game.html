@@ -529,7 +529,7 @@ function freshRound(G,H){ G.rid=rid(); G.done=[]; G.vd=[]; H.subs={}; H.bets={};
 function pickEvent(G,H,act){
   if(G.ri===0 || G.mode==='ab') return '';
   if(G.tot>=3 && G.ri===G.tot-1) return 'x2';
-  let pool = G.mode==='guess' ? ['rev','gam','fast'] : ['fast',''];
+  let pool = G.mode==='guess' ? ['gam','',''] : [''];
   if(G.mode==='guess' && act.length>=4) pool.push('duo','duo');
   pool=pool.filter(e=>e!==H.lastEv); if(!pool.length) pool=[''];
   return pick(pool);
@@ -541,7 +541,7 @@ function startRound(G,H){
   G.star = G.mode==='guess' ? act[G.ri % act.length] : -1;
   G.ev = pickEvent(G,H,act); H.lastEv=G.ev; G.x2 = G.ev==='x2';
   G.star2 = G.ev==='duo' ? pick(act.filter(s=>s!==G.star)) : -1;
-  G.rt = G.ev==='fast' ? 25 : G.time;
+  G.rt = G.time;
   G.topic = pickTopic(G,H); G.ph='rank'; freshRound(G,H);
 }
 function reroll(G,H){ if(G.ph!=='rank'||G.rr>=(G.mode==='ab'?3:2)||(G.mode==='ab'&&G.done.length)) return; G.topic=pickTopic(G,H); G.rr++; freshRound(G,H); }
@@ -605,22 +605,22 @@ function doReveal(G,H){
       let d=0; for(let w=0;w<K;w++) d+=Math.abs(T[S][w]-T[S2][w]);
       res.agree=Math.round((1-d/Math.floor(K*K/2))*100);
     } else tk=raw[S].slice();
-    const tT=tierOf(tk), rev=G.ev==='rev', TG={};
-    seats.forEach(s=>{ res.k[s] = (rev && gs.includes(s)) ? raw[s].slice().reverse() : raw[s].slice(); });
+    const tT=tierOf(tk), TG={};
+    seats.forEach(s=>{ res.k[s] = raw[s].slice(); });
     gs.forEach(s=>TG[s]=tierOf(res.k[s]));
     stars.forEach(s=>{ if(H.ex[s]) res.ex[s]=H.ex[s]; });
     const bw = G.ev==='gam' ? [6,-2] : [3,-1];
     let sum=0;
     gs.forEach(s=>{ let p=0, ex=0; for(let w=0;w<K;w++){ const d=Math.abs(TG[s][w]-tT[w]); if(!d){p+=2;ex++;} else if(d===1) p+=1; }
       if(ex===K){ p+=5; res.perf.push(s); }
-      let b=H.bets[s]; if(b>=0){ if(rev) b=K-1-b; const hit=res.k[s][b]===tk[b]; res.bet[s]=[b,hit?1:0,hit?bw[0]:bw[1]]; p+=hit?bw[0]:bw[1]; G.st[s][7]++; if(hit) G.st[s][8]++; }
+      let b=H.bets[s]; if(b>=0){ const hit=res.k[s][b]===tk[b]; res.bet[s]=[b,hit?1:0,hit?bw[0]:bw[1]]; p+=hit?bw[0]:bw[1]; G.st[s][7]++; if(hit) G.st[s][8]++; }
       p=Math.max(0,p)*mult;
       res.pts[s]=p; sum+=p; G.sc[s]+=p; const st=G.st[s]; st[0]+=p/mult; st[1]++; if(ex===K) st[2]++;
       stars.forEach(x=>{ const key=s+'>'+x, pr=G.pr[key]||(G.pr[key]=[0,0]); pr[0]+=p/mult; pr[1]++; }); });
     const avg=gs.length?sum/gs.length:0; res.sp=Math.round(avg); res.avg=r1(avg/mult);
     stars.forEach(x=>{ G.sc[x]+=res.sp; G.st[x][3]=r1(G.st[x][3]+avg/mult); G.st[x][4]++; });
     // 最大驚嚇：大家平均猜得最遠的詞
-    if(gs.length && !rev){ let bw2=-1, bd=0; for(let w=0;w<K;w++){ let d=0; gs.forEach(s=>d+=Math.abs(TG[s][w]-tT[w])); d/=gs.length; if(d>bd){ bd=d; bw2=w; } }
+    if(gs.length){ let bw2=-1, bd=0; for(let w=0;w<K;w++){ let d=0; gs.forEach(s=>d+=Math.abs(TG[s][w]-tT[w])); d/=gs.length; if(d>bd){ bd=d; bw2=w; } }
       if(bw2>=0 && bd>=1.5){ const c={}; gs.forEach(s=>c[TG[s][bw2]]=(c[TG[s][bw2]]||0)+1); const gt=+Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; res.sur={w:bw2, st:tT[bw2], gt};
         if(!G.hl || bd>G.hl.d) G.hl={ d:r1(bd), t:G.topic.t, w:G.topic.w[bw2], st:tT[bw2], gt, s:stars.slice() }; } }
     const exs=stars.filter(x=>res.ex[x]); if(exs.length){ const pct=res.max?res.avg/res.max:0; if(!G.qt || pct<G.qt.p) G.qt={ p:pct, s:exs[0], x:res.ex[exs[0]], t:G.topic.t }; }
@@ -957,10 +957,8 @@ function onStateChange(prev,g){
   if(g.ph==='end' && (!prev || prev.ph!=='end')){ UI.cardOnly=false; startAwards(); }
 }
 const EV = {
-  rev:['反轉回合','猜的人要排出「最不像主角」的排法，完全顛倒才是滿分'],
   duo:['雙主角','兩位主角各排各的，大家猜兩人合起來的排名'],
   gam:['豪賭回合','押注加倍：押中 +6，押錯 −2'],
-  fast:['閃電回合','只有 25 秒，憑直覺排'],
   x2:['決勝回合','這回合分數 ×2']
 };
 const cn = n => { const d='零一二三四五六七八九'; if(n<=10) return n===10?'十':d[n]; if(n<20) return '十'+d[n-10]; const t=Math.floor(n/10), o=n%10; return d[t]+'十'+(o?d[o]:''); };
@@ -1112,7 +1110,7 @@ function vCustom(){
 function vHelp(){
   return `<div class="card help"><h2>怎麼玩</h2>
   <h3>猜猜主角</h3><ul><li>每回合有一位主角，大家看到同一個題目和 5 個詞。</li><li>主角照真心把詞排成 S（本命）到 D（不行），還可以留一句「辯解」。</li><li>其他人同時猜主角會怎麼排，並可以押一列最有把握的：押中 +3，押錯 −1。</li><li>揭曉前，大家先投「誰最懂主角」，投中本回合最高分的人 +2。</li><li>揭曉從 D 一頁一頁翻到 S。位置猜中 2 分，差一格 1 分，全部猜中再加 5 分。</li><li>主角拿到大家的平均分，越好懂分越高。</li></ul>
-  <h3>每回合的小事件</h3><ul><li><b>反轉回合</b>：猜的人要排出最不像主角的排法。</li><li><b>雙主角</b>（4 人以上）：兩位主角各排各的，大家猜兩人合起來的排名。</li><li><b>豪賭回合</b>：押中 +6，押錯 −2。</li><li><b>閃電回合</b>：只有 25 秒。</li><li><b>決勝回合</b>：最後一回合分數 ×2。</li></ul>
+  <h3>每回合的小事件</h3><ul><li><b>雙主角</b>（4 人以上）：兩位主角各排各的，大家猜兩人合起來的排名。</li><li><b>豪賭回合</b>：押中 +6，押錯 −2。</li><li><b>決勝回合</b>：最後一回合分數 ×2。</li></ul>
   <h3>全員神同步</h3><ul><li>沒有主角，大家一起排同一題，目標是排得一模一樣。</li><li>3 人以上會出現「排排看你的朋友」題，詞語就是大家的名字。</li></ul>
   <h3>二選一</h3><ul><li>每題有兩個選項：情境、美食、價值觀、私密問題……大家偷偷選一邊。</li><li>沒有特殊回合。排名看「站在多數派的次數」：揭曉後跟多數人選同一邊就 +1，平手的題目不算。</li><li>揭曉後會點名人出來辯護或回嘴，題目太無聊可以換一題（每題最多 3 次）。</li><li>可以留一句理由，揭曉時跟名字一起貼出來，方便開吵。</li><li>懲罰卡（可在設定關掉）：孤鳥或少數派從「挑戰／真心話／社死」三張蓋牌裡選一張翻開。</li><li>可以在「我的自訂題目」出自己的二選一題，線上玩時每個人的題都會混進來。</li><li>遊戲中也能按「📣 我也要出一題」現場出題，下一題就會用，還會跳出「誰提出了問題！」。</li><li>最後頒獎：人民的聲音、少數派代表、孤鳥、價值觀雙胞胎、天生冤家，還能回顧每一題誰站哪邊，成果卡上會畫出大家的價值觀地圖。</li></ul>
   <h3>兩種開局</h3><ul><li><b>開房間</b>：每人用自己的手機開這個頁面，輸入房號加入。</li><li><b>一支手機輪流玩</b>：輪到誰就把手機交給誰，揭曉時大家圍過來看。</li></ul>
@@ -1181,16 +1179,15 @@ function vPick(G,seat){
 function vRank(G,seat){
   if(G.mode==='ab') return vPick(G,seat);
   const d=ensureDraft(G,seat), K=G.topic.w.length, W=G.topic.w;
-  const star=isStar(G,seat), guess=G.mode==='guess', rev=G.ev==='rev', duo=G.star2>=0;
+  const star=isStar(G,seat), guess=G.mode==='guess', duo=G.star2>=0;
   const timer = G.rt ? `<div class="timer" id="timer" aria-live="off"><i style="width:100%"></i><span>${G.rt}</span></div>` : '';
   let role;
   if(!guess) role=`跟大家排得<b>一模一樣</b>才算同步`;
   else if(star) role=duo?`你是雙主角之一，照<b>你的真心</b>排`:`你是主角，照<b>你的真心</b>排`;
-  else if(rev) role=`反轉回合：排出<b>最不像</b> ${esc(starNames(G))} 的排法`;
   else if(duo) role=`猜 <b>${esc(starNames(G))}</b> 合起來的排名`;
   else role=`猜猜 <b>${esc(pname(G,G.star))}</b> 會怎麼排`;
   const placed=new Set(d.arr.filter(x=>x>=0)), full=d.arr.every(x=>x>=0);
-  const ph0 = !guess||star ? '最愛的放這裡' : rev ? '他最不愛的放這裡' : '他最愛的放這裡';
+  const ph0 = !guess||star ? '最愛的放這裡' : '他最愛的放這裡';
   let h=`${roundBar(G)}${timer}${topicCard(G)}<p class="role">${role}</p><div class="tiers">`;
   for(let t=0;t<K;t++){
     const w=d.arr[t], canBet = guess && !star && w>=0;
@@ -1257,7 +1254,6 @@ function vReveal(G){
   else if(duo) head=`${esc(G.pl[R.stars[0]].n)} × ${esc(G.pl[R.stars[1]].n)} 的合體排名`;
   else head=`${esc(pname(G,R.stars[0]))} 的真心排名`;
   let h=`${roundBar(G)}<div class="rvhead"><p class="who">${head}</p></div>${topicCard(G)}`;
-  if(guess && R.ev==='rev') h+=`<p class="evnote">反轉回合：大家的答案已經上下顛倒來對照</p>`;
   if(duo) h+=`<p class="evnote">兩位主角的默契 ${R.agree}%</p>`;
   if(guess) R.stars.forEach(s=>{ if(R.ex[s]) h+=`<div class="memo"><small>主角的辯解</small><p>「${esc(R.ex[s])}」</p><cite>${esc(G.pl[s].n)}</cite></div>`; });
   if(guess && G.step===0 && R.vt) h+=vVote(G);
