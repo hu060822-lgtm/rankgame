@@ -334,6 +334,25 @@ textarea.in{min-height:130px;resize:vertical;line-height:2;border:1px solid var(
 .abp.lone .nm{border-bottom:2px solid var(--seal);justify-self:start}
 .abwait{text-align:center;padding:30px 20px}
 .ask{border-color:var(--caramel)}
+ #lbov{position:fixed;inset:0;z-index:35;background:rgba(42,39,35,.35);display:grid;place-items:start center;padding:70px 16px 16px;overflow:auto;cursor:pointer}
+.lbcard{width:100%;max-width:480px;cursor:default;animation:fadeup .3s ease both;display:flex;flex-direction:column;gap:10px}
+.tvurl{margin:6px 0 0;font-family:var(--f-serif);font-weight:700;font-size:20px;letter-spacing:.04em;overflow-wrap:anywhere}
+.tvopts .abcol{min-height:120px;justify-content:center}
+.tvopts .abhd b{font-size:22px}
+body.tv #app{zoom:1.35;max-width:880px;padding-bottom:40px}
+body.tv #splash{zoom:1.6}
+body.tv .bigcode{font-size:72px}
+.abboard{display:flex;flex-wrap:wrap;gap:6px}
+.abb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;background:var(--card);white-space:nowrap}
+.abb i{font-style:normal;font-family:var(--f-grade);font-size:17px;color:var(--ink3);line-height:1}
+.abb b{font-family:var(--f-grade);font-size:20px;font-weight:600;line-height:1}
+.abb em{font-style:normal;font-size:11px;color:var(--matcha-d)}
+.abb.top{border-color:var(--ink)}
+.abb.me{border-bottom:2px solid var(--caramel)}
+#splash .spab{margin-top:14px;display:flex;flex-direction:column;gap:6px;font-family:var(--f-serif);font-size:17px;line-height:1.5}
+#splash .spab span{display:flex;gap:10px;align-items:baseline}
+#splash .spab b{font-family:var(--f-grade);font-size:22px;color:var(--ink2);flex:0 0 auto}
+#splash .spab i{font-style:normal;font-family:var(--f-grade);color:var(--ink3);font-size:18px;padding-left:4px}
 .pen{position:relative;padding:14px 16px 12px;background:#fffdf6;border:1px dashed var(--seal);border-radius:var(--r);transform:rotate(-.8deg);animation:fadeup .6s ease .3s both}
 .pen small{display:block;font-size:12px;color:var(--seal);letter-spacing:.2em;font-weight:500}
 .pen .ph{margin:4px 0 8px;font-size:14px;color:var(--ink2)}
@@ -1088,7 +1107,7 @@ afood|吃水餃|一定要沾醬油加辣|什麼都不沾，吃原味
 afood|人生最後一餐|媽媽煮的菜|米其林三星
 afood|室友冰箱裡的布丁明天就過期|幫他吃掉，這叫惜食|放著，那是他的
 afood|點餐時你通常|每次都點一樣的|每次都要試新的
-afood|冬天吃冰|冬天吃冰才最爽|冬天就該吃熱的
+afood|冬天吃冰|越冷越要吃|冬天就該吃熱的
 afood|吃大餐，你選|一人一萬的無菜單料理吃一次|一千元的吃到飽吃十次
 afood|吃東西的順序|最好吃的留到最後|最好吃的先吃掉
 afood|配啤酒，你選|炸雞|滷味
@@ -1280,7 +1299,7 @@ aval|人生勝利組|有錢|有閒
 aval|對陌生人|先信任|先防備
 aval|你寧願|永遠是對的|永遠是快樂的
 aval|遇到討厭的人|直接表現出來|表面上還是客客氣氣
-aval|老了以後|醫美整形完全可以|自然老去最美
+aval|醫美整形|想變美就去做|自然老去最美
 aval|你寧願|一直贏但沒有朋友|一直輸但大家都愛你
 aval|捐款|會固定捐|自己都顧不好了
 aval|一個人的價值|看他的成就|看他的為人
@@ -1786,6 +1805,7 @@ const AB = AB_RAW.trim().split('\n').map(l=>{const [c,t,a,b]=l.split('|').map(x=
 const ABRE = ['先別問','這有故事','我有我的原則','真心話','想都不用想','痛苦的選擇','不接受反駁'];
 const PEN = {"dare": ["喝一口飲料", "原地做十下深蹲", "學一種動物叫三聲，讓大家猜是什麼", "用撒嬌的語氣說「人家選錯了啦」", "跟左手邊的人自拍一張醜照", "清唱一句最近常聽的歌的副歌", "用新聞主播的語氣播報你為什麼選這邊", "接下來一題只能用疊字說話", "擺出你最帥或最美的姿勢，撐三秒", "單腳站著，直到下一題揭曉", "模仿在場一個人，讓大家猜是誰", "用台語再說一次你為什麼選這邊", "對著空氣深情告白十秒", "讓右手邊的人幫你取綽號，大家要叫到遊戲結束", "做一個鬼臉撐五秒，讓大家拍照", "跳一段十秒的舞", "用外國人的腔調講一段自我介紹", "繞口令「吃葡萄不吐葡萄皮」連念三次不能錯", "用氣音講話，直到下一題開始", "十秒內說服一個人倒戈，失敗就喝一口", "學長輩的口氣說「天冷了要穿外套喔」", "用三種不同的情緒說「我不服」", "用綜藝節目主持人的語氣念下一題", "握拳當麥克風，用演唱會的氣勢喊「大家好！」", "雙手比愛心，對每個人說「謝謝你不殺之恩」", "用倒裝句說話，直到下一題開始", "跟右手邊的人大眼瞪小眼，先笑的再喝一口", "用廣告的語氣推銷你剛剛選的那個選項", "閉上眼睛轉三圈，再指出一個人說「我最欣賞你」", "接下來一題要用動作把理由比給大家猜"], "truth": ["你上一次哭是因為什麼？", "你最近一次說謊是什麼時候？騙了誰？", "在場你最想跟誰交換人生一天？", "在場誰最像你的前任或曖昧對象？", "你手機裡最不想被看到的 App 是哪個？", "你做過最丟臉的一件事是什麼？", "你暗戀過最久的人，暗戀了多久？", "在場誰最可能背叛你？為什麼？", "你最後悔的一個決定是什麼？", "你覺得自己最大的缺點是什麼？", "你最近一次在心裡偷罵人是為了什麼事？", "用三個詞形容你的理想型", "你做過最瘋狂的一件事是什麼？", "如果明天世界末日，你最想傳訊息給誰？", "你對在場哪個人的第一印象最差？", "你最近一次心動是什麼時候？", "你為了一個人做過最傻的事是什麼？", "你最怕被別人知道的一個習慣是什麼？", "你現在最想刪掉的一則貼文是哪一則？", "在場你最想跟誰一起出國？", "你有沒有偷偷滑過在場某人很久以前的貼文？是誰的？", "你覺得在場誰最會說謊？", "你人生最大的一個秘密，可以透露三個字嗎？", "你最近一次被罵是因為什麼？", "你最不能接受另一半做的一件事是什麼？", "你小時候最丟臉的綽號是什麼？", "你覺得自己在朋友面前的形象，跟真實的你差多少？", "你最近花得最冤枉的一筆錢是什麼？", "如果可以重來，你最想跟哪個前任說什麼？", "你最近一次失眠在想什麼？"], "shame": ["公開手機相簿裡最近的一張照片", "念出你最近的一筆搜尋紀錄", "打開 IG 給大家看你最後按讚的貼文", "給大家看你最近的一則聊天紀錄（可以自己挑一個群組）", "用最肉麻的語氣跟在場一個人說「你今天好好看」", "把你手機裡最醜的自拍給大家看", "說一個在場的人都不知道的小秘密", "給大家看你跟家人的最近一則對話", "給大家看你最常用的三個貼圖", "念出你手機備忘錄裡最新的一則", "朗讀你最近發的一則限動或貼文，要很有感情", "給大家看你今天的螢幕使用時間", "用十秒介紹你的前任或曖昧對象，沒有的話就介紹理想型", "給大家看你相簿裡數量最多的是什麼照片", "讓大家滑你的追蹤清單五秒", "用你國中時的口頭禪說一句話", "展示你手機裡存最久的一張截圖", "說出你最近一次網購買了什麼", "給大家看你通話紀錄的前三名", "站起來唱一句你的 KTV 招牌歌", "說出你地圖 App 最近搜尋的地點", "說出你最近一次半夜不睡在幹嘛", "說出你手機殼或錢包裡藏了什麼", "給大家看你相簿裡的「我的最愛」", "念出你最後一則傳給另一半或曖昧對象的訊息（沒有就念傳給媽媽的）", "說出你最近一次被已讀不回是被誰", "給大家看你瀏覽器現在開了幾個分頁", "在場每個人問你一個問題，你只能回答「是」或「不是」", "給大家看你手機裡最近一支影片的前五秒", "說出你手機鬧鐘設了幾個，最早是幾點"]};
 const PENT = [['dare','挑戰'],['truth','真心話'],['shame','社死']];
+const penOn = S => Array.isArray(S.pent) ? S.pent.filter(k=>PEN[k]) : S.pen===false ? [] : PENT.map(x=>x[0]);
 const MODEN = { guess:'猜猜主角', sync:'全員神同步', ab:'二選一' };
 const NAME_PROMPTS = ['最可能遲到的人','吃到飽最能吃的人','最可能半夜傳訊息的人','最會撒嬌的人','最可能變網紅的人','最可能忘記帶錢包的人','殭屍末日最能活下來的人','KTV最會霸佔麥克風的人','最可能一秒睡著的人','看電影最容易哭的人','最會殺價的人','最容易迷路的人','最可能說走就走出國的人','最會講冷笑話的人','最可能變有錢人的人','最可能養十隻貓的人','最可能已讀不回的人','最會拍照的人','最容易被推坑的人','最可能當上老闆的人','最愛吃甜食的人','最怕鬼的人','最可能在群組潛水的人','最會安慰人的人','最可能上新聞的人','最常說「我等一下就到」的人','手機最不離手的人','最可能邊哭邊吃東西的人','最可能突然消失的人','最會亂取綽號的人','最愛拍食物的人','最可能變成大明星的人','最愛買東西的人','最可能被貓欺負的人','最常說「隨便」的人','最可能半夜吃泡麵的人','最會記仇的人','最可能在旅行中弄丟東西的人','最會照顧人的人','最適合當隊長的人'];
 const TIERS = 'SABCD';
@@ -1880,14 +1900,14 @@ function newGame(pl, o){
   return { v:0, mode:o.mode, pl:pl.map(p=>({p:p.p,n:p.n,a:p.a})), ri:-1,
     tot: o.mode==='guess' ? n*o.per : o.mode==='ab' ? (o.abr||12) : o.rounds, ph:'rank', rid:'', star:-1, star2:-1, ev:'', rt:0, topic:null, done:[], vd:[], rr:0,
     sc:Array(n).fill(0), st:pl.map(()=>[0,0,0,0,0,0,0,0,0,0]), pr:{}, streak:0, best:0, syncs:0,
-    cats:o.mode==='ab' ? (o.abcats||Object.keys(AB_CATS)) : o.cats, time:o.time||0, pen:o.mode==='ab' && o.pen!==false, res:null, step:0, ms:0, aw:null, off:[], x2:false, hl:null, qt:null };
+    cats:o.mode==='ab' ? (o.abcats||Object.keys(AB_CATS)) : o.cats, time:o.time||0, pent:o.mode==='ab' ? (Array.isArray(o.pent)?o.pent:PENT.map(x=>x[0])).filter(k=>PEN[k]) : [], res:null, step:0, ms:0, aw:null, off:[], x2:false, hl:null, qt:null };
 }
 const newH = (customs, online, abc) => ({ subs:{}, bets:{}, ex:{}, votes:{}, used:new Set(), customs:customs||[], abc:abc||[], online:!!online, lastEv:'', pen:{dare:[],truth:[],shame:[]}, q:[], aqSeen:{} });
 const activeSeats = G => G.pl.map((_,i)=>i).filter(i=>!G.off.includes(i));
 // 懲罰卡三選一：被罰的人（或房主、同機模式）翻一張
 function pickPen(G,seat,i){
   const P=G.res&&G.res.pen;
-  if(G.ph!=='reveal' || !P || P.k>=0 || !(i>=0&&i<3) || (seat>=0 && !P.s.includes(seat))) return false;
+  if(G.ph!=='reveal' || !P || P.k>=0 || !(i>=0&&i<P.o.length) || (seat>=0 && !P.s.includes(seat))) return false;
   P.k=i; return true;
 }
 // 遊戲中現場出題：排進佇列，下一題優先用
@@ -1984,8 +2004,8 @@ function abReveal(G,H){
     if(res.ex[L]) G.qt={ p:0, s:L, x:res.ex[L], t:G.topic.t };
   } else if(!G.qt){ const e=seats.find(s=>res.ex[s]); if(e!==undefined) G.qt={ p:1, s:e, x:res.ex[e], t:G.topic.t }; }
   if(maj<0 && seats.length>=2 && !G.hl) G.hl={ ab:2, d:0, t:G.topic.t, w:G.topic.w.slice() };
-  if(G.pen){ const tg = res.lone>=0 ? [res.lone] : maj>=0 ? side[1-maj].slice() : [];
-    if(tg.length) res.pen={ s:tg, o:PENT.map(([k])=>{ let pool=PEN[k].filter(x=>!H.pen[k].includes(x)); if(!pool.length){ H.pen[k]=[]; pool=PEN[k]; } const x=pick(pool); H.pen[k].push(x); return x; }), k:-1 }; }
+  if(G.pent && G.pent.length){ const tg = res.lone>=0 ? [res.lone] : maj>=0 ? side[1-maj].slice() : [];
+    if(tg.length) res.pen={ s:tg, t:G.pent.slice(), o:G.pent.map(k=>{ let pool=PEN[k].filter(x=>!H.pen[k].includes(x)); if(!pool.length){ H.pen[k]=[]; pool=PEN[k]; } const x=pick(pool); H.pen[k].push(x); return x; }), k:-1 }; }
   (G.log||(G.log=[])).push({ t:G.topic.t, w:G.topic.w.slice(), c:G.topic.c, side:side.map(a=>a.slice()), lone:res.lone });
   G.res=res; G.ph='reveal'; G.step=0; G.ms=1;
 }
@@ -2123,14 +2143,14 @@ function engCommit(){
 }
 function engSchedule(){
   const G=ENG.G, H=ENG.H; let key='', fn=null, ms=0;
-  if(G && G.ph==='rank' && allIn(G,H)){ key='rv'+G.rid; fn=()=>doReveal(G,H); ms=900; }
+  if(G && G.ph==='rank' && allIn(G,H)){ key='rv'+G.rid; fn=()=>doReveal(G,H); ms=G.mode==='ab'?500:900; }
   else if(G && G.ph==='reveal' && G.step<G.ms){
     key='st'+G.rid+'.'+G.step; fn=()=>advance(G,H);
     if(G.step===0 && G.res.vt){
       const need=G.res.vs.filter(s=>!G.off.includes(s) && G.res.gs.some(c=>c!==s));
       const done=need.every(s=>H.votes[s]!==undefined);
       key+=done?'d':'w'; ms=done?1200:(H.online?15000:40000);
-    } else ms = G.step===0 ? 2600 : G.step===G.ms-2 ? 3800 : 2700;
+    } else ms = G.mode==='ab' ? 1300 : G.step===0 ? 2600 : G.step===G.ms-2 ? 3800 : 2700;
   }
   if(key!==ENG.tkey){ clearTimeout(ENG.timer); ENG.tkey=key; if(fn) ENG.timer=setTimeout(()=>{ ENG.tkey=''; fn(); engCommit(); }, ms); }
 }
@@ -2220,15 +2240,16 @@ function myCustomsForPresence(){
   for(const c of CUSTOM){ const s=JSON.stringify(c); bytes+=new TextEncoder().encode(s).length; if(bytes>1400) break; out.push({t:c.t,w:c.w.slice(0,8)}); }
   return out;
 }
-async function goOnline(host, code){
+async function goOnline(host, code, tv){
   if(!NET.room){ UI.err='這裡無法連線，先玩「一支手機輪流玩」吧！'; render(); return; }
-  if(!ME.n.trim()){ UI.err='先取個名字吧！'; render(); focusLater('#nm'); return; }
+  if(!tv && !ME.n.trim()){ UI.err='先取個名字吧！'; render(); focusLater('#nm'); return; }
   UI.err=''; UI.busy=true; render(); ac();
   try{
     const r = await NET.room.join(roomName(code));
     if(host==='auto') host = !r.peers().some(p=>!p.sameTab && p.presence && p.presence.h===1);
     Object.assign(NET,{ r, code, isHost:host, hostPeer:null, seenHost:false, hostGone:false, lob:null, peers:r.peers(), rxSeen:{}, slow:false });
-    const base={ n:ME.n.trim().slice(0,8), a:ME.a, my:myCustomsForPresence(), myab:myABForPresence() };
+    UI.tv=!!tv; document.body.classList.toggle('tv',UI.tv);
+    const base= tv ? { tv:1 } : { n:ME.n.trim().slice(0,8), a:ME.a, my:myCustomsForPresence(), myab:myABForPresence() };
     if(host){ base.h=1; base.lob={...SET}; base.g=null; }
     await r.presence(base);
     r.onPeers(onPeers, e=>{ UI.err='連線中斷了（'+e.code+'）'; render(); });
@@ -2238,6 +2259,7 @@ async function goOnline(host, code){
   }catch(e){ UI.busy=false; UI.err='進不了房間：'+(e&&e.code||'未知錯誤')+'。再試一次？'; render(); }
 }
 function leaveRoom(){
+  UI.tv=false; document.body.classList.remove('tv');
   clearTimeout(NET.joinT);
   if(NET.r){ NET.r.leave().catch(()=>{}); }
   Object.assign(NET,{ r:null, code:'', isHost:false, hostPeer:null, seenHost:false, hostGone:false, lob:null, peers:[] });
@@ -2324,6 +2346,7 @@ const OPEN_CATS = Object.keys(CATS).filter(k=>!LOCKED[k]);
 const unlocked = k => !LOCKED[k] || !!LS.get('xyp.unlock.'+k, false);
 const SET = Object.assign({ mode:'guess', per:1, rounds:8, abr:12, time:60, cats:[...OPEN_CATS,'my'], abcats:Object.keys(AB_CATS) }, LS.get('xyp.set', {}));
 SET.abcats = (Array.isArray(SET.abcats)?SET.abcats:[]).filter(k=>AB_CATS[k]||k==='my'); if(!SET.abcats.length) SET.abcats=Object.keys(AB_CATS);
+SET.pent = penOn(SET); delete SET.pen;
 if(!LS.get('xyp.abmy',false)){ if(!SET.abcats.includes('my')) SET.abcats.push('my'); LS.set('xyp.abmy',true); }
 SET.cats = SET.cats.filter(k=>k==='my' || (CATS[k] && unlocked(k)));
 [...OPEN_CATS,'my'].forEach(k=>{ if(!LS.get('xyp.cat.'+k,false)){ if(!SET.cats.includes(k)) SET.cats.push(k); LS.set('xyp.cat.'+k,true); } });
@@ -2377,9 +2400,9 @@ function showSplash(g, swapped){
   else if(g.star2>=0) who=`<p class="s"><span class="e">${esc(g.pl[g.star].a)}${esc(g.pl[g.star2].a)}</span>這回合的主角是 <b>${esc(g.pl[g.star].n)}</b> 和 <b>${esc(g.pl[g.star2].n)}</b></p>`;
   else who=`<p class="s"><span class="e">${esc(g.pl[g.star].a)}</span>這回合的主角是 <b>${esc(g.pl[g.star].n)}</b></p>`;
   const ev=EV[g.ev];
-  d.innerHTML=`<div class="sw"><div class="r">${swapped?'換一題':`第${cn(g.ri+1)}回`}</div><div>${who}<div class="tp">${esc(g.topic.t)}</div>${ev?`<div class="evs"><span class="seal">${ev[0]}</span><p>${ev[1]}</p></div>`:''}<p class="note" style="margin-top:22px">點一下開始</p></div></div>`;
+  d.innerHTML=`<div class="sw"><div class="r">${swapped?'換一題':`第${cn(g.ri+1)}回`}</div><div>${who}<div class="tp">${esc(g.topic.t)}</div>${g.mode==='ab'?`<div class="spab"><span><b>A</b>${esc(g.topic.w[0])}</span><i>or</i><span><b>B</b>${esc(g.topic.w[1])}</span></div>`:''}${ev?`<div class="evs"><span class="seal">${ev[0]}</span><p>${ev[1]}</p></div>`:''}<p class="note" style="margin-top:22px">點一下開始</p></div></div>`;
   d.addEventListener('click',hideSplash);
-  document.body.appendChild(d); splashT=setTimeout(hideSplash, ev?3800:2800);
+  document.body.appendChild(d); splashT=setTimeout(hideSplash, ev?3800:g.mode==='ab'?2200:2800);
 }
 function hideSplash(){ clearTimeout(splashT); const s=$('#splash'); if(s) s.remove(); }
 function stepFx(g){
@@ -2430,7 +2453,7 @@ const EXPRE = ['我是認真的','這是信仰問題','你們不懂啦','別問�
 function vTop(){
   if(UI.cardOnly) return '';
   const inRoom = NET.r && (UI.scr==='lobby'||UI.scr==='game');
-  return `<header class="top"><button class="brand" data-act="home" aria-label="回首頁">心有靈排</button><span class="sp"></span>${inRoom?`<span class="pill code" title="房號">${esc(NET.code)}</span>`:''}${UI.scr==='game'&&!CUR.online?'<span class="pill">同機模式</span>':''}<button class="iconbtn" data-act="mute" aria-label="${MUTED?'開啟音效':'關閉音效'}">${MUTED?'🔇':'🔈'}</button></header>`;
+  return `<header class="top"><button class="brand" data-act="home" aria-label="回首頁">心有靈排</button><span class="sp"></span>${inRoom?`<span class="pill code" title="房號">${esc(NET.code)}</span>`:''}${UI.scr==='game'&&!CUR.online?'<span class="pill">同機模式</span>':''}${UI.tv?'<button class="pill" data-act="leave">投影中・離開</button>':''}${UI.scr==='game'&&CUR.G&&CUR.G.ph!=='end'?`<button class="iconbtn" data-act="lb" aria-label="看目前排行榜" aria-expanded="${!!UI.lb}">🏆</button>`:''}<button class="iconbtn" data-act="mute" aria-label="${MUTED?'開啟音效':'關閉音效'}">${MUTED?'🔇':'🔈'}</button></header>`;
 }
 function vHome(){
   const off = NET.status==='off', chk = NET.status==='checking';
@@ -2443,6 +2466,7 @@ function vHome(){
   <div class="stack">
     <button class="btn big pink" data-act="create" ${off||chk||UI.busy?'disabled':''}>開房間，各用各的手機</button>
     <div class="row"><input class="in code" id="code" maxlength="4" placeholder="房號" value="${esc(UI.code)}" aria-label="房號" style="flex:1 1 120px" autocomplete="off"><button class="btn blue" data-act="join" style="flex:0 0 auto" ${off||chk||UI.busy?'disabled':''}>加入房間</button></div>
+    <button class="btn small ghost" data-act="tv" ${off||chk||UI.busy?'disabled':''}>📺 投影到大螢幕（輸入房號後按這裡，只看不玩）</button>
     <p class="note">${chk?'正在檢查線上連線…':off?'這個頁面現在無法線上連線。一支手機也能玩。':'朋友打開同一個網址，輸入房號就能加入。'}</p>
     <button class="btn big yellow" data-act="pp">一支手機輪流玩</button>
     <div class="row"><button class="btn small ghost" data-act="custom">我的自訂題目（${CUSTOM.length+CUSTOM_AB.length}）</button><button class="btn small ghost" data-act="help">怎麼玩</button></div>
@@ -2452,7 +2476,7 @@ function vSettings(edit){
   const S = edit ? SET : (NET.lob||SET), dis = edit?'':'disabled';
   const ab = S.mode==='ab';
   const per = ab
-    ? `<div><span class="lb">題數</span><div class="chips">${[8,12,20].map(n=>`<button class="tg ${(S.abr||12)===n?'on':''}" data-act="abr" data-v="${n}" ${dis}>${n} 題</button>`).join('')}</div></div>`
+    ? `<div><span class="lb">題數</span><div class="chips">${[8,12,20,100].map(n=>`<button class="tg ${(S.abr||12)===n?'on':''}" data-act="abr" data-v="${n}" ${dis}>${n===100?'100 題馬拉松':n+' 題'}</button>`).join('')}</div></div>`
     : S.mode==='guess'
     ? `<div><span class="lb">每人當幾次主角</span><div class="chips">${[1,2,3].map(n=>`<button class="tg ${S.per===n?'on':''}" data-act="per" data-v="${n}" ${dis}>${n} 次</button>`).join('')}</div></div>`
     : `<div><span class="lb">回合數</span><div class="chips">${[5,8,12].map(n=>`<button class="tg ${S.rounds===n?'on':''}" data-act="rounds" data-v="${n}" ${dis}>${n} 回合</button>`).join('')}</div></div>`;
@@ -2463,7 +2487,7 @@ function vSettings(edit){
     ${per}
     <div><span class="lb">${ab?'每題作答時間':'每回合排名時間'}</span><div class="chips">${[[0,'不限時'],[90,'90 秒'],[60,'60 秒'],[30,'30 秒']].map(([n,l])=>`<button class="tg ${(S.time||0)===n?'on':''}" data-act="time" data-v="${n}" ${dis}>${l}</button>`).join('')}</div></div>
     ${ab ? `<div><span class="lb">題庫（共 ${AB.filter(p=>(S.abcats||[]).includes(p.c)).length + ((S.abcats||[]).includes('my')?CUSTOM_AB.length:0)} 題）</span><div class="chips">${Object.entries(AB_CATS).map(([k,v])=>`<button class="tg ${(S.abcats||[]).includes(k)?'on':''}" data-act="abcat" data-v="${k}" ${dis}>${v}</button>`).join('')}<button class="tg ${(S.abcats||[]).includes('my')?'on':''}" data-act="abcat" data-v="my" ${dis}>自訂題</button></div></div>
-    <div><span class="lb">懲罰卡（少數派或孤鳥抽一張）</span><div class="chips"><button class="tg ${S.pen!==false?'on':''}" data-act="pen" data-v="1" ${dis}>開</button><button class="tg ${S.pen===false?'on':''}" data-act="pen" data-v="0" ${dis}>關</button></div></div>
+    <div><span class="lb">懲罰卡（孤鳥或少數派翻一張；每類可以分開開關）</span><div class="chips">${PENT.map(([k,l])=>`<button class="tg ${penOn(S).includes(k)?'on':''}" data-act="pent" data-v="${k}" ${dis} aria-pressed="${penOn(S).includes(k)}">${l}</button>`).join('')}<button class="tg ${penOn(S).length?'':'on'}" data-act="pent" data-v="" ${dis}>全部關掉</button></div></div>
     <p class="note">沒有特殊回合，每題就是單純選一邊。排名看「站在多數派的次數」，平手的題目不算。可以留一句理由，揭曉時貼出來；題目不夠勁爆可以換一題。</p></div>` : `
     <div><span class="lb">題庫（共 ${PROMPTS.filter(p=>S.cats.includes(p.c)).length + (S.cats.includes('my')?CUSTOM.length:0)} 題）</span><div class="chips">${Object.entries(CATS).map(([k,v])=>{
       const lk = LOCKED[k] && !unlocked(k) && !S.cats.includes(k);
@@ -2477,6 +2501,9 @@ function vLobby(){
   if(!NET.isHost && NET.hostGone) return `<div class="card stack"><h2>房主離開了</h2><p style="margin:0">這個房間已經關閉。</p><button class="btn big" data-act="leave">回首頁</button></div>`;
   if(!NET.isHost && !NET.seenHost) return `<div class="card stack"><h2>正在找房間 ${esc(NET.code)}</h2><p class="muted" style="margin:0">${NET.slow?'還沒找到房主。確認房號對不對，並請房主保持頁面開著。':'馬上就好。'}</p><button class="btn" data-act="leave">取消</button></div>`;
   const host = NET.isHost;
+  if(UI.tv) return `<div class="card tape center tvlobby"><span class="lb" style="margin:0">打開這個網址，輸入房號加入</span><p class="tvurl">${esc(location.host+location.pathname.replace(/index\.html$/,''))}</p><div class="bigcode">${esc(NET.code)}</div></div>
+  <div class="card stack"><h3>玩家　${ps.length} / 10</h3><div class="plist">${ps.map(p=>`<div class="pp ${p.presence.h===1?'host':''}"><span class="e">${esc(p.presence.a||'🙂')}</span><span class="nm">${esc(String(p.presence.n).slice(0,8))}</span></div>`).join('')}</div></div>
+  <p class="note c">投影中・等房主開始遊戲…</p><button class="btn ghost small" data-act="leave">離開投影</button>`;
   return `<div class="card tape center"><span class="lb" style="margin:0">房號</span><div class="bigcode">${esc(NET.code)}</div><p class="note c">朋友打開這個頁面，輸入房號就能加入</p>${NET.kind==='ws'?`<button class="btn small ghost" data-act="invite" style="margin-top:12px">${UI.copied?'已複製邀請連結':'複製邀請連結'}</button>`:''}</div>
   <div class="card stack"><h3>玩家　${ps.length} / 10</h3><div class="plist">${ps.map(p=>`<div class="pp ${p.presence.h===1?'host':''}"><span class="e">${esc(p.presence.a||'🙂')}</span><span class="nm">${esc(String(p.presence.n).slice(0,8))}${p.sameTab?'（你）':''}</span></div>`).join('')}</div>
   ${ps.length<2?'<p class="note">至少要 2 個人才能開始</p>':''}</div>
@@ -2515,7 +2542,8 @@ function vHelp(){
   <h3>猜猜主角</h3><ul><li>每回合有一位主角，大家看到同一個題目和 5 個詞。</li><li>主角照真心把詞排成 S（本命）到 D（不行），還可以留一句「辯解」。</li><li>其他人同時猜主角會怎麼排，並可以押一列最有把握的：押中 +3，押錯 −1。</li><li>揭曉前，大家先投「誰最懂主角」，投中本回合最高分的人 +2。</li><li>揭曉從 D 一頁一頁翻到 S。位置猜中 2 分，差一格 1 分，全部猜中再加 5 分。</li><li>主角拿到大家的平均分，越好懂分越高。</li></ul>
   <h3>每回合的小事件</h3><ul><li><b>反轉回合</b>：猜的人要排出最不像主角的排法。</li><li><b>雙主角</b>（4 人以上）：兩位主角各排各的，大家猜兩人合起來的排名。</li><li><b>豪賭回合</b>：押中 +6，押錯 −2。</li><li><b>閃電回合</b>：只有 25 秒。</li><li><b>決勝回合</b>：最後一回合分數 ×2。</li></ul>
   <h3>全員神同步</h3><ul><li>沒有主角，大家一起排同一題，目標是排得一模一樣。</li><li>3 人以上會出現「排排看你的朋友」題，詞語就是大家的名字。</li></ul>
-  <h3>二選一</h3><ul><li>每題有兩個選項：情境、美食、價值觀、私密問題……大家偷偷選一邊。</li><li>沒有特殊回合。排名看「站在多數派的次數」：揭曉後跟多數人選同一邊就 +1，平手的題目不算。</li><li>揭曉後會點名人出來辯護或回嘴，題目太無聊可以換一題（每題最多 3 次）。</li><li>可以留一句理由，揭曉時跟名字一起貼出來，方便開吵。</li><li>懲罰卡（可在設定關掉）：孤鳥或少數派從「挑戰／真心話／社死」三張蓋牌裡選一張翻開。</li><li>可以在「我的自訂題目」出自己的二選一題，線上玩時每個人的題都會混進來。</li><li>遊戲中也能按「📣 我也要出一題」現場出題，下一題就會用，還會跳出「誰提出了問題！」。</li><li>最後頒獎：人民的聲音、少數派代表、孤鳥、價值觀雙胞胎、天生冤家，還能回顧每一題誰站哪邊，成果卡上會畫出大家的價值觀地圖。</li></ul>
+  <h3>二選一</h3><ul><li>每題有兩個選項：情境、美食、價值觀、私密問題……大家偷偷選一邊。</li><li>沒有特殊回合。排名看「站在多數派的次數」：揭曉後跟多數人選同一邊就 +1，平手的題目不算。</li><li>揭曉後會點名人出來辯護或回嘴，題目太無聊可以換一題（每題最多 3 次）。</li><li>可以留一句理由，揭曉時跟名字一起貼出來，方便開吵。</li><li>懲罰卡：孤鳥或少數派從「挑戰／真心話／社死」的蓋牌裡選一張翻開。三類可以在設定裡分開開關，全部關掉就不抽。</li><li>可以在「我的自訂題目」出自己的二選一題，線上玩時每個人的題都會混進來。</li><li>遊戲中也能按「📣 我也要出一題」現場出題，下一題就會用，還會跳出「誰提出了問題！」。</li><li>最後頒獎：人民的聲音、少數派代表、孤鳥、價值觀雙胞胎、天生冤家，還能回顧每一題誰站哪邊，成果卡上會畫出大家的價值觀地圖。</li></ul>
+  <h3>投影到大螢幕</h3><p>一台電腦或電視打開這個網址，輸入房號後按「📺 投影到大螢幕」，就會用大字顯示題目、作答進度和揭曉結果，它只看不玩。遊戲中按右上角的 🏆 可以隨時看排行榜。</p>
   <h3>兩種開局</h3><ul><li><b>開房間</b>：每人用自己的手機開這個頁面，輸入房號加入。</li><li><b>一支手機輪流玩</b>：輪到誰就把手機交給誰，揭曉時大家圍過來看。</li></ul>
   <h3>結束之後</h3><p>頒完獎會有一張成果卡，截圖就能分享。</p></div>
   <button class="btn ghost" data-act="home">回首頁</button>`;
@@ -2529,7 +2557,7 @@ function topicCard(G){
 }
 function roundBar(G){
   const ev=EV[G.ev];
-  return `<div class="roundbar"><span class="pill">第 ${G.ri+1} / ${G.tot} 回合</span><span class="pill">${MODEN[G.mode]}</span>${G.mode==='sync'&&G.streak?`<span class="pill">連續同步 ${G.streak}</span>`:''}${ev?`<span class="pill ev">${ev[0]}</span>`:''}</div>`;
+  return `<div class="roundbar"><span class="pill">第 ${G.ri+1} / ${G.tot} ${G.mode==='ab'?'題':'回合'}</span><span class="pill">${MODEN[G.mode]}</span>${G.mode==='sync'&&G.streak?`<span class="pill">連續同步 ${G.streak}</span>`:''}${ev?`<span class="pill ev">${ev[0]}</span>`:''}</div>`;
 }
 function vGame(){
   const G=CUR.G; if(!G) return CUR.online?vLobby():vHome();
@@ -2555,6 +2583,7 @@ function vRankPhase(G){
     }
     return vRank(G,seat);
   }
+  if(seat<0 && UI.tv) return `${roundBar(G)}${topicCard(G)}${G.mode==='ab'?`<div class="abres tvopts">${G.topic.w.map((w,i)=>`<div class="abcol o${i}"><div class="abhd"><span class="abl">${'AB'[i]}</span><b>${esc(w)}</b></div></div>`).join('')}</div>`:''}<p class="note c">大家正在用手機作答…　${G.done.length} / ${activeSeats(G).length}</p>${statusChips(G)}`;
   if(seat<0) return `${roundBar(G)}${topicCard(G)}<div class="card"><h3>你正在觀戰</h3><p class="muted" style="margin:6px 0 0">這場結束後回到大廳就能加入。</p></div>${statusChips(G)}`;
   if(G.done.includes(seat) || UI.sentRid===G.rid) return vWait(G,seat);
   return vRank(G,seat);
@@ -2573,8 +2602,8 @@ function vPick(G,seat){
   const timer = G.rt ? `<div class="timer" id="timer" aria-live="off"><i style="width:100%"></i><span>${G.rt}</span></div>` : '';
   let h=`${roundBar(G)}${timer}${topicCard(G)}<p class="role">偷偷選一邊，跟<b>多數人</b>站同一邊就 +1</p>
   <div class="ab" role="group" aria-label="選一邊">${W.map((w,i)=>`<button class="abopt o${i} ${d.c===i?'on':''}" data-act="abc" data-v="${i}" aria-pressed="${d.c===i}"><span class="abl">${'AB'[i]}</span><span class="abw">${esc(w)}</span></button>`).join('<span class="abvs" aria-hidden="true">or</span>')}</div>
-  <div class="exbox"><label class="lb" for="ex" style="margin:0">留一句理由，揭曉時會貼出來（可以不寫）</label><input class="in" id="ex" maxlength="30" placeholder="例：這有故事" value="${esc(UI.ex||'')}" autocomplete="off"><div class="chips">${ABRE.map(x=>`<button class="tg" data-act="expre" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
-  <button class="btn big pink" data-act="submit" ${d.c>=0?'':'disabled'}>${d.c<0?'先選一邊':'鎖定我的選擇'}</button>`;
+  <button class="btn big pink" data-act="submit" ${d.c>=0?'':'disabled'}>${d.c<0?'先選一邊':UI.ex?'鎖定，附上理由':'鎖定我的選擇'}</button>
+  ${d.exo||UI.ex ? `<div class="exbox"><label class="lb" for="ex" style="margin:0">理由，揭曉時跟名字一起貼出來</label><input class="in" id="ex" maxlength="30" placeholder="例：這有故事" value="${esc(UI.ex||'')}" autocomplete="off"><div class="chips">${ABRE.map(x=>`<button class="tg ${UI.ex===x?'on':''}" data-act="expre" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : `<button class="btn ghost small" data-act="exo">＋ 加一句理由（揭曉時貼出來）</button>`}`;
   if(canControl() && !G.done.length && G.rr<3) h+=`<button class="btn ghost small" data-act="reroll">這題不夠勁爆，換一題（剩 ${3-G.rr} 次）</button>`;
   if(CUR.online) h+=statusChips(G);
   return h;
@@ -2694,6 +2723,15 @@ const QUIPS = {
   mid:['有懂有不懂，剛剛好。','還算有默契。','差一點就心有靈排了。'],
   hard:['這位主角太神祕了。','原來大家都不認識你。','你的腦袋是迷宮嗎？']
 };
+function vLB(G){
+  const ab=G.mode==='ab';
+  return `<div id="lbov" data-act="lb" role="dialog" aria-label="目前排行榜"><div class="card lbcard" data-act="noop"><div class="row" style="align-items:center"><h2 style="flex:1">目前排行榜</h2><button class="iconbtn" data-act="lb" aria-label="關閉" style="flex:0 0 auto">✕</button></div><p class="note">第 ${G.ri+1} / ${G.tot} ${ab?'題':'回合'}${ab?'・站在多數派的次數':''}</p>${boardHTML(G)}</div></div>`;
+}
+function abBoard(G){
+  const me=mySeat(), R=G.res, board=G.pl.map((p,i)=>({i,s:G.sc[i]})).sort((a,b)=>b.s-a.s || a.i-b.i);
+  let rk=0, last=null;
+  return `<div class="abboard">${board.map((b,r)=>{ if(b.s!==last){ rk=r+1; last=b.s; } const up=R&&R.pts&&R.pts[b.i]; return `<span class="abb ${b.i===me&&CUR.online?'me':''} ${rk===1&&b.s>0?'top':''}"><i>${rk}</i>${esc(G.pl[b.i].a)} ${esc(G.pl[b.i].n)}<b>${b.s}</b>${up?'<em>+1</em>':''}</span>`; }).join('')}</div>`;
+}
 function boardHTML(G, medals){
   const me=mySeat(), board=G.pl.map((p,i)=>({i,s:G.sc[i]})).sort((a,b)=>b.s-a.s);
   return `<div class="board">${board.map((b,r)=>`<div class="brow ${b.i===me&&CUR.online?'me':''}"><span class="rk">${r+1}</span><span>${esc(G.pl[b.i].a)}</span><span class="nm">${esc(G.pl[b.i].n)}</span><span class="sc">${b.s}</span></div>`).join('')}</div>`;
@@ -2714,7 +2752,7 @@ function vRoundResult(G){
     else if(R.lone>=0){ const mj=R.side[R.ch[R.lone]===0?1:0]; talk=`${nm(R.lone)} 先說理由，再由 ${nm(sp(mj))} 代表多數派回嘴。`; }
     else if(R.maj>=0) talk=`少數派推一個代表說理由，多數派有人被說服就舉手。`;
     h+=`${ev?`<p class="x2tag">${ev[0]}</p>`:''}<p class="banner">${banner}</p><p class="quip">${quip}</p>${talk?`<p class="sur"><b class="talk">討論時間</b>${talk}</p>`:''}${R.pen?penHTML(G,R,nm):''}
-    ${R.maj<0?'<p class="note">平手沒有多數派，這題大家都不加。</p>':`<p class="note">站在多數派（${'AB'[R.maj]}．${esc(W[R.maj])}）的人 +1：${R.side[R.maj].map(nm).join('、')}</p>`}`;
+    ${R.maj<0?'<p class="note">平手沒有多數派，這題大家都不加。</p>':`<p class="note">站在多數派 ${'AB'[R.maj]} 的人各 +1</p>`}`;
   } else if(G.mode==='guess'){
     const gs=R.gs.slice().sort((a,b)=>R.pts[b]-R.pts[a]);
     const pct=R.max?Math.round(R.avg/R.max*100):0;
@@ -2733,14 +2771,14 @@ function vRoundResult(G){
     let sameT=0; for(let t=0;t<K;t++) if(seats.every(s=>R.k[s][t]===R.k[seats[0]][t])) sameT++;
     h+=`<p class="banner">${R.same?'全員神同步':sameT>=K-1?'只差一點點':'破功'}</p><p class="quip">${R.same?`連續同步 ${G.streak} 回合（最高 ${G.best}）`:`${sameT} / ${K} 列完全一致${G.best?`，最高連續 ${G.best} 回合`:''}`}</p>${R.sur?`<p class="sur">最大分歧：「${esc(G.topic.w[R.sur.w])}」有人放 <b>${TIERS[R.sur.lo]}</b>，有人放 <b>${TIERS[R.sur.hi]}</b>。</p>`:''}`;
   }
-  h+=`<h3>${R.ab?'目前排名（站在多數派的次數）':'目前排名'}</h3>${boardHTML(G)}</div>`;
+  h+= R.ab ? `<h3>站在多數派的次數</h3>${abBoard(G)}</div>` : `<h3>目前排名</h3>${boardHTML(G)}</div>`;
   const last=G.ri+1>=G.tot;
   if(canControl()) h+=`<button class="btn big pink" data-act="next">${last?'看頒獎':R.ab?'下一題':'下一回合'}</button>`;
   else h+=`<p class="note c">等房主按下一回合…</p>`;
   return h;
 }
 function seededPick(arr,seed){ let h=0; for(const c of String(seed)) h=(h*31+c.charCodeAt(0))|0; return arr[Math.abs(h)%arr.length]; }
-function vRx(){ return `<div class="rx" role="group" aria-label="表情反應">${REACTS.map(e=>`<button data-act="rx" data-e="${e}" aria-label="送出 ${e}">${e}</button>`).join('')}</div>`; }
+function vRx(){ if(UI.tv) return ''; return `<div class="rx" role="group" aria-label="表情反應">${REACTS.map(e=>`<button data-act="rx" data-e="${e}" aria-label="送出 ${e}">${e}</button>`).join('')}</div>`; }
 function shareCard(G){
   const board=G.pl.map((p,i)=>({i,s:G.sc[i]})).sort((a,b)=>b.s-a.s);
   const top=board.filter(b=>b.s===board[0].s), rest=board.filter(b=>b.s!==board[0].s);
@@ -2768,14 +2806,16 @@ function shareCard(G){
     <p class="ft"><span>${MODEN[G.mode]}　${G.tot} ${G.mode==='ab'?'題':'回合'}　${G.pl.length} 人</span><span>${esc(host)}</span></p>
   </div>`;
 }
+const PENL = k => (PENT.find(x=>x[0]===k)||[k,k])[1];
 function penHTML(G,R,nm){
   const P=R.pen, me=mySeat(), can = !CUR.online || NET.isHost || P.s.includes(me);
-  const who=P.s.map(nm).join('、');
-  if(P.k<0) return `<div class="pen"><small>懲罰時間・${who}</small><p class="ph">${can?'三選一，挑一張翻開：':`等 ${who} 選一張牌…`}</p><div class="pcards">${PENT.map(([k,l],i)=>`<button class="pcard ${k}" data-act="pk" data-v="${i}" ${can?'':'disabled'}><b>${l}</b><span>?</span></button>`).join('')}</div></div>`;
-  return `<div class="pen"><small>懲罰時間・${who}</small><div class="pcards">${PENT.map(([k,l],i)=>`<div class="pcard ${k} ${i===P.k?'on':'off'}"><b>${l}</b>${i===P.k?'':`<i>${esc(P.o[i])}</i>`}</div>`).join('')}</div><p class="px"><small>${PENT[P.k][1]}</small>${esc(P.o[P.k])}</p><p class="note">差點抽到的另外兩張也翻給你看了</p></div>`;
+  const who=P.s.map(nm).join('、'), T=P.t||PENT.map(x=>x[0]), n=T.length, cols=`style="grid-template-columns:repeat(${n},1fr)"`;
+  const hint = n===1 ? '翻開這張牌：' : `${cn(n)}選一，挑一張翻開：`;
+  if(P.k<0) return `<div class="pen"><small>懲罰時間・${who}</small><p class="ph">${can?hint:`等 ${who} 翻牌…`}</p><div class="pcards" ${cols}>${T.map((k,i)=>`<button class="pcard ${k}" data-act="pk" data-v="${i}" ${can?'':'disabled'}><b>${PENL(k)}</b><span>?</span></button>`).join('')}</div></div>`;
+  return `<div class="pen"><small>懲罰時間・${who}</small>${n>1?`<div class="pcards" ${cols}>${T.map((k,i)=>`<div class="pcard ${k} ${i===P.k?'on':'off'}"><b>${PENL(k)}</b>${i===P.k?'':`<i>${esc(P.o[i])}</i>`}</div>`).join('')}</div>`:''}<p class="px"><small>${PENL(T[P.k])}</small>${esc(P.o[P.k])}</p>${n>1?'<p class="note">差點抽到的另一張也翻給你看了</p>'.replace('另一張', n>2?'另外兩張':'另一張'):''}</div>`;
 }
 function vAsk(G){
-  if(G.mode!=='ab' || G.ph==='end') return '';
+  if(G.mode!=='ab' || G.ph==='end' || UI.tv) return '';
   const q=G.qn?`<p class="note c">已經有 ${G.qn} 題排隊中，會優先出</p>`:'';
   const ok=UI.aqOk && Date.now()-UI.aqOk<4000 ? `<p class="note c" role="status">送出了！下一題就用你的</p>` : '';
   if(!UI.aqo) return `${ok}${q}<button class="btn small ghost" data-act="aqopen">📣 我也要出一題，下一題就用</button>`;
@@ -2827,6 +2867,7 @@ function render(){
     case 'game': h=vGame(); break;
   }
   h=vTop()+h;
+  if(UI.lb && UI.scr==='game' && CUR.G && CUR.G.ph!=='end') h+=vLB(CUR.G);
   if(h===lastHTML) return;
   const app=$('#app'), ae=document.activeElement, fid=ae&&ae.id&&app.contains(ae)?ae.id:null, ss=fid&&ae.selectionStart, se=fid&&ae.selectionEnd;
   app.innerHTML=h; lastHTML=h;
@@ -2865,6 +2906,8 @@ document.addEventListener('click', e=>{
     case 'mute': MUTED=!MUTED; LS.set('xyp.mute',MUTED); render(); if(!MUTED) sfx('ding'); break;
     case 'av': ME.a=b.dataset.a; saveMe(); sfx('tap'); render(); break;
     case 'create': { const c=Array.from({length:4},()=>pick('ABCDEFGHJKMNPQRSTUVWXYZ23456789')).join(''); goOnline(true,c); break; }
+    case 'tv': { const c=(UI.code||'').trim().toUpperCase(); if(!/^[A-Z0-9]{4}$/.test(c)){ UI.err='先在上面輸入房號，再按投影'; render(); focusLater('#code'); return; } goOnline(false,c,true); break; }
+    case 'lb': UI.lb=!UI.lb; sfx('tap'); render(); break;
     case 'join': { const c=(UI.code||'').trim().toUpperCase(); if(!/^[A-Z0-9]{4}$/.test(c)){ UI.err='房號是 4 個英文或數字'; render(); focusLater('#code'); return; } goOnline(false,c); break; }
     case 'leave': leaveRoom(); break;
     case 'invite': { const link=location.origin+location.pathname+'#'+NET.code; const done=()=>{ UI.copied=true; render(); setTimeout(()=>{ UI.copied=false; render(); },2000); }; try{ navigator.clipboard.writeText(link).then(done,()=>{ UI.err=link; render(); }); }catch(e){ UI.err=link; render(); } break; }
@@ -2876,6 +2919,7 @@ document.addEventListener('click', e=>{
     case 'rounds': SET.rounds=+b.dataset.v; saveSet(); sfx('tap'); render(); break;
     case 'abr': SET.abr=+b.dataset.v; saveSet(); sfx('tap'); render(); break;
     case 'abcat': { const v=b.dataset.v, i=SET.abcats.indexOf(v); if(i>=0){ if(SET.abcats.length>1) SET.abcats.splice(i,1); } else SET.abcats.push(v); saveSet(); sfx('tap'); render(); break; }
+    case 'exo': { if(UI.draft) UI.draft.exo=true; render(); focusLater('#ex'); break; }
     case 'abc': { const d=UI.draft; if(!d||!d.ab) return; d.c=+b.dataset.v; sfx('place'); render(); break; }
     case 'time': SET.time=+b.dataset.v; saveSet(); sfx('tap'); render(); break;
     case 'cat': { const v=b.dataset.v, i=SET.cats.indexOf(v);
@@ -2940,7 +2984,7 @@ document.addEventListener('click', e=>{
       UI.aqo=false; UI.qt=''; UI.qa=''; UI.qb=''; UI.qerr=''; sfx('stamp');
       myAction('ask',{t,w:[a,bb],by}); setTimeout(render,4100); break;
     }
-    case 'pen': SET.pen=b.dataset.v==='1'; saveSet(); sfx('tap'); render(); break;
+    case 'pent': { const v=b.dataset.v; let on=penOn(SET); if(!v) on=[]; else on = on.includes(v) ? on.filter(k=>k!==v) : PENT.map(x=>x[0]).filter(k=>k===v||on.includes(k)); SET.pent=on; delete SET.pen; saveSet(); sfx('tap'); render(); break; }
     case 'cdel': CUSTOM.splice(+b.dataset.i,1); LS.set('xyp.custom',CUSTOM); render(); break;
   }
 });
